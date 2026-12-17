@@ -16,8 +16,8 @@ Key features:
 
 ## 2. Technology Stack
 
-- **Java 21** (compiled with JDK 25)
-- **Spring Boot 3.5.5**
+- **Java 25** (OpenJDK 25.0.5)
+- **Spring Boot 4.2.0**
 - **Spring Web** (REST Controllers & HTTP endpoints)
 - **Spring Data JPA** & **Hibernate ORM**
 - **Jakarta Bean Validation**
