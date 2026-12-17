@@ -1,0 +1,360 @@
+{
+  "info": {
+    "name": "Property Rental & Lease Administration API",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "Complete Postman collection for testing CRUD, business rules, validation, error handling, and dashboard endpoints of the Property Rental and Lease Administration System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Properties",
+      "item": [
+        {
+          "name": "GET All Properties",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/properties"
+          }
+        },
+        {
+          "name": "GET Property by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/properties/1"
+          }
+        },
+        {
+          "name": "POST Create Property",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyCode\": \"PROP-104\",\n  \"propertyName\": \"Greenview Towers\",\n  \"propertyType\": \"Apartment Complex\",\n  \"address\": \"77 Park Lane\",\n  \"city\": \"Bengaluru\",\n  \"managerName\": \"Suresh Bhat\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/properties"
+          }
+        },
+        {
+          "name": "PUT Update Property",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyCode\": \"PROP-104\",\n  \"propertyName\": \"Greenview Towers Updated\",\n  \"propertyType\": \"Apartment Complex\",\n  \"address\": \"77 Park Lane, Phase 2\",\n  \"city\": \"Bengaluru\",\n  \"managerName\": \"Suresh Bhat\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/properties/4"
+          }
+        },
+        {
+          "name": "DELETE Permitted Property (No Units)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/properties/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Rental Units",
+      "item": [
+        {
+          "name": "GET All Rental Units",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/units"
+          }
+        },
+        {
+          "name": "GET Rental Unit by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/units/1"
+          }
+        },
+        {
+          "name": "POST Create Rental Unit",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 1,\n  \"unitNumber\": \"A-202\",\n  \"floor\": 2,\n  \"bedrooms\": 2,\n  \"monthlyRent\": 19500.00,\n  \"unitStatus\": \"Vacant\"\n}"
+            },
+            "url": "{{baseUrl}}/api/units"
+          }
+        },
+        {
+          "name": "PUT Update Rental Unit",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 1,\n  \"unitNumber\": \"A-202\",\n  \"floor\": 2,\n  \"bedrooms\": 2,\n  \"monthlyRent\": 20000.00,\n  \"unitStatus\": \"Vacant\"\n}"
+            },
+            "url": "{{baseUrl}}/api/units/7"
+          }
+        },
+        {
+          "name": "DELETE Permitted Rental Unit (No Lease History)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/units/7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Tenants",
+      "item": [
+        {
+          "name": "GET All Tenants",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tenants"
+          }
+        },
+        {
+          "name": "GET Tenant by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tenants/1"
+          }
+        },
+        {
+          "name": "POST Create Tenant",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenantCode\": \"TEN-006\",\n  \"fullName\": \"Neha Kulkarni\",\n  \"phone\": \"+91-9845066677\",\n  \"email\": \"neha.kulkarni@example.com\",\n  \"currentAddress\": \"14 Residency Road, Bengaluru\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tenants"
+          }
+        },
+        {
+          "name": "PUT Update Tenant",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenantCode\": \"TEN-006\",\n  \"fullName\": \"Neha Kulkarni\",\n  \"phone\": \"+91-9845066688\",\n  \"email\": \"neha.kulkarni@example.com\",\n  \"currentAddress\": \"22 Residency Road, Bengaluru\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tenants/6"
+          }
+        },
+        {
+          "name": "DELETE Permitted Tenant (No Lease History)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/tenants/6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Leases",
+      "item": [
+        {
+          "name": "GET All Leases",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/leases"
+          }
+        },
+        {
+          "name": "GET Lease by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/leases/1"
+          }
+        },
+        {
+          "name": "POST Create Lease (Vacant Unit)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseNumber\": \"LEASE-2026-005\",\n  \"unitId\": 5,\n  \"tenantId\": 5,\n  \"startDate\": \"2026-12-20\",\n  \"endDate\": \"2027-12-19\",\n  \"monthlyRent\": 20500.00,\n  \"depositAmount\": 61500.00,\n  \"leaseStatus\": \"Active\"\n}"
+            },
+            "url": "{{baseUrl}}/api/leases"
+          }
+        },
+        {
+          "name": "PUT Update Lease (Cancel/Expire updates Unit to Vacant)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseNumber\": \"LEASE-2026-005\",\n  \"unitId\": 5,\n  \"tenantId\": 5,\n  \"startDate\": \"2026-12-20\",\n  \"endDate\": \"2027-12-19\",\n  \"monthlyRent\": 20500.00,\n  \"depositAmount\": 61500.00,\n  \"leaseStatus\": \"Cancelled\"\n}"
+            },
+            "url": "{{baseUrl}}/api/leases/6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Maintenance Requests",
+      "item": [
+        {
+          "name": "GET All Maintenance Requests",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/maintenance-requests"
+          }
+        },
+        {
+          "name": "GET Maintenance Request by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/maintenance-requests/1"
+          }
+        },
+        {
+          "name": "POST Create Maintenance Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitId\": 1,\n  \"tenantId\": 1,\n  \"issueCategory\": \"Electrical\",\n  \"description\": \"Balcony light switch is sparking when turned on.\",\n  \"priority\": \"Urgent\",\n  \"status\": \"Open\"\n}"
+            },
+            "url": "{{baseUrl}}/api/maintenance-requests"
+          }
+        },
+        {
+          "name": "PUT Update Maintenance Status & Resolution Notes",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitId\": 1,\n  \"tenantId\": 1,\n  \"issueCategory\": \"Plumbing\",\n  \"description\": \"Kitchen sink pipe is leaking slowly under the cabinet.\",\n  \"priority\": \"High\",\n  \"status\": \"Resolved\",\n  \"resolutionNotes\": \"Replaced worn-out PVC washer and tested for 15 minutes.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/maintenance-requests/1"
+          }
+        },
+        {
+          "name": "DELETE Maintenance Request",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/maintenance-requests/5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Dashboard APIs",
+      "item": [
+        {
+          "name": "GET Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dashboard/summary"
+          }
+        },
+        {
+          "name": "GET Expiring Leases (Next 30 Days)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dashboard/expiring-leases"
+          }
+        },
+        {
+          "name": "GET Vacant Units",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dashboard/vacant-units"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Negative & Business Rule Tests",
+      "item": [
+        {
+          "name": "Invalid ID (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/properties/9999"
+          }
+        },
+        {
+          "name": "Invalid Input - Bad Email & Negative Rent (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenantCode\": \"\",\n  \"fullName\": \"Bad Tenant\",\n  \"phone\": \"12\",\n  \"email\": \"not-an-email\",\n  \"currentAddress\": \"\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tenants"
+          }
+        },
+        {
+          "name": "Duplicate Identifier - Property Code (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyCode\": \"PROP-101\",\n  \"propertyName\": \"Duplicate Property\",\n  \"propertyType\": \"Apartment\",\n  \"address\": \"10 Test St\",\n  \"city\": \"Bengaluru\",\n  \"managerName\": \"Test Manager\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/properties"
+          }
+        },
+        {
+          "name": "Foreign-Key Violation - Non-existent Property ID (404 Not Found)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 9999,\n  \"unitNumber\": \"Z-999\",\n  \"floor\": 1,\n  \"bedrooms\": 2,\n  \"monthlyRent\": 15000.00,\n  \"unitStatus\": \"Vacant\"\n}"
+            },
+            "url": "{{baseUrl}}/api/units"
+          }
+        },
+        {
+          "name": "Overlapping Active Lease Rejection (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaseNumber\": \"LEASE-OVERLAP-TEST\",\n  \"unitId\": 1,\n  \"tenantId\": 5,\n  \"startDate\": \"2026-12-01\",\n  \"endDate\": \"2027-06-01\",\n  \"monthlyRent\": 18500.00,\n  \"depositAmount\": 50000.00,\n  \"leaseStatus\": \"Active\"\n}"
+            },
+            "url": "{{baseUrl}}/api/leases"
+          }
+        },
+        {
+          "name": "Tenant Deletion Restriction (409 Conflict)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/tenants/1"
+          }
+        },
+        {
+          "name": "Unit Deletion Restriction (409 Conflict)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/units/1"
+          }
+        }
+      ]
+    }
+  ]
+}
