@@ -131,7 +131,7 @@ import { parseApiError } from '../../shared/utils/error.util';
                 <span>{{ loading() ? 'Signing in...' : 'Sign In' }}</span>
               </button>
 
-              <a routerLink="/dashboard" class="btn-ghost login-back-link">
+              <a *ngIf="!authService.backendAuthEnabled" routerLink="/dashboard" class="btn-ghost login-back-link">
                 Return to Dashboard
               </a>
             </div>

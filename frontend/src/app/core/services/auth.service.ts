@@ -16,7 +16,7 @@ export class AuthService {
    * Set to true once the Spring Boot backend exposes a real authentication
    * endpoint (e.g., POST /api/auth/login).
    */
-  readonly backendAuthEnabled = false;
+  readonly backendAuthEnabled = true;
 
   readonly currentUser = signal<Omit<AuthResponse, 'token'> | null>(this.loadStoredUser());
 
