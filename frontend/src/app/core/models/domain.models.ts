@@ -84,3 +84,16 @@ export interface ApiErrorResponse {
   path?: string;
   fieldErrors?: Record<string, string> | null;
 }
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+  rememberMe: boolean;
+}
+
+export interface AuthResponse {
+  token: string;
+  email: string;
+  fullName?: string;
+  role?: string;
+}

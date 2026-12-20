@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
+import { AuthService } from './core/services/auth.service';
+import { ToastService } from './core/services/toast.service';
 import { ToastContainerComponent } from './shared/components/toast-container/toast-container.component';
 
 @Component({
@@ -8,7 +11,12 @@ import { ToastContainerComponent } from './shared/components/toast-container/toa
   standalone: true,
   imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, ToastContainerComponent],
   template: `
-    <div class="app-shell">
+    <ng-container *ngIf="isLoginRoute(); else appShell">
+      <router-outlet></router-outlet>
+    </ng-container>
+
+    <ng-template #appShell>
+      <div class="app-shell">
       <div class="mobile-scrim" *ngIf="mobileMenuOpen" (click)="mobileMenuOpen = false"></div>
 
       <aside class="sidebar" [class.open]="mobileMenuOpen">
@@ -99,6 +107,14 @@ import { ToastContainerComponent } from './shared/components/toast-container/toa
           <div class="topbar-right">
             <span class="env-chip">Local Dev</span>
             <div class="avatar" title="Administrator">AD</div>
+            <button type="button" class="btn-ghost btn-sm" (click)="logout()" aria-label="Log out">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Logout</span>
+            </button>
           </div>
         </header>
 
@@ -106,12 +122,37 @@ import { ToastContainerComponent } from './shared/components/toast-container/toa
           <router-outlet></router-outlet>
         </main>
       </div>
-    </div>
+      </div>
+    </ng-template>
 
     <app-toast-container></app-toast-container>
   `,
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
+  private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
+  private readonly toast = inject(ToastService);
+
   mobileMenuOpen = false;
+  readonly isLoginRoute = signal(this.checkIsLoginRoute(this.router.url));
+
+  constructor() {
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => {
+        this.isLoginRoute.set(this.checkIsLoginRoute(event.urlAfterRedirects));
+        this.mobileMenuOpen = false;
+      });
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.toast.info('Signed out.');
+    this.router.navigate(['/login']);
+  }
+
+  private checkIsLoginRoute(url: string): boolean {
+    return url.split('?')[0].split('#')[0] === '/login';
+  }
 }

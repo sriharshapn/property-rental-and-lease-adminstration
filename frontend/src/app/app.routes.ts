@@ -4,6 +4,11 @@ import { PropertiesComponent } from './pages/properties/properties.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login.component').then((m) => m.LoginComponent),
+    title: 'Sign In · PropLease'
+  },
   { path: 'dashboard', component: DashboardComponent, title: 'Dashboard · PropLease' },
   { path: 'properties', component: PropertiesComponent, title: 'Properties · PropLease' },
   {
