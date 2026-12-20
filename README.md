@@ -94,6 +94,17 @@ mvn clean spring-boot:run
 
 The API will be available at `http://localhost:8080`.
 
+### Running the Integrated Angular Frontend
+
+From inside `Property_Rental_Backend/frontend`:
+
+```powershell
+npm install
+npm start
+```
+
+The Angular UI will be available at `http://localhost:4200` and is preconfigured to connect to `http://localhost:8080/api`.
+
 ---
 
 ## 8. API Endpoint Documentation
