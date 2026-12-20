@@ -85,13 +85,6 @@ import { ToastContainerComponent } from './shared/components/toast-container/toa
             <span>Maintenance</span>
           </a>
         </nav>
-
-        <div class="sidebar-footer">
-          <div class="env-pill">
-            <span class="env-dot"></span>
-            <span>API: localhost:8080</span>
-          </div>
-        </div>
       </aside>
 
       <div class="main-area">
@@ -105,7 +98,6 @@ import { ToastContainerComponent } from './shared/components/toast-container/toa
             <span class="workspace-tag">Property Rental &amp; Lease Administration</span>
           </div>
           <div class="topbar-right">
-            <span class="env-chip">Local Dev</span>
             <div class="avatar" title="Administrator">AD</div>
             <button type="button" class="btn-ghost btn-sm" (click)="logout()" aria-label="Log out">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">

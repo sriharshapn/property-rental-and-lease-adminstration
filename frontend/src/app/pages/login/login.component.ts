@@ -31,13 +31,6 @@ import { parseApiError } from '../../shared/utils/error.util';
               active lease tracking, and tenant maintenance workflows.
             </p>
           </div>
-
-          <div class="brand-footer">
-            <div class="env-pill">
-              <span class="env-dot"></span>
-              <span>API: localhost:8080</span>
-            </div>
-          </div>
         </section>
 
         <section class="login-form-panel">
