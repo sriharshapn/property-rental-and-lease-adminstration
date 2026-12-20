@@ -1,0 +1,13 @@
+# Dependencies & build output
+/node_modules
+/dist
+/.angular
+/tmp
+/out-tsc
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
